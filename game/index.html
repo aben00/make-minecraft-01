@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyfall Isles — a voxel sandbox with upside-down gravity</title>
+<meta name="description" content="Skyfall Isles: climb a chain of floating voxel islands, walk through teal sky-rifts to fall upward, mine the glowing undersides and light the Sky Beacon.">
+<meta name="theme-color" content="#1b1424">
+<meta name="color-scheme" content="dark">
+<!-- The favicon is painted inline (a crystal sigil): the game fetches nothing, so the
+     browser's implicit /favicon.ico request never 404s. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nNycgZmlsbD0nIzFiMTQyNCcvPjxwYXRoIGQ9J00xNiAzbDYgMTAtNiAxNi02LTE2eicgZmlsbD0nIzYzZjJlNCcvPjxwYXRoIGQ9J00xNiAzbDYgMTAtNiA0eicgZmlsbD0nI2I5ZmZmNicvPjwvc3ZnPg==">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="Skyfall Isles: a first-person voxel sky world where rifts flip gravity"></canvas>
+
+  <div id="hud" hidden>
+    <div id="vignette"></div>
+    <div id="crosshair"><i></i></div>
+
+    <section id="mission" class="glass">
+      <p class="eyebrow">The Sky Beacon</p>
+      <div class="crystal-row" id="pips"></div>
+      <p class="mission-count"><b id="crystalCount">0</b> / 8 sky-crystals</p>
+      <p class="mission-hint" id="missionHint">Rifts flip the sky. Mine the teal veins under the isles.</p>
+    </section>
+
+    <section id="gravity" class="glass">
+      <div id="gArrow">&#8595;</div>
+      <div>
+        <p class="eyebrow">Gravity</p>
+        <b id="gLabel">DOWN</b>
+      </div>
+    </section>
+
+    <div id="coords" class="glass">X 68 &middot; Y 64 &middot; Z 106</div>
+
+    <div id="riftHint" class="glass" hidden>
+      <span id="riftArrow"></span>
+      <span>RIFT <b id="riftName">LOW</b> &middot; <b id="riftDist">0</b> m</span>
+    </div>
+
+    <div id="toast"></div>
+    <div id="hotbar"></div>
+    <div id="flipflash"></div>
+  </div>
+
+  <div id="screen-title" class="screen">
+    <div class="title-inner">
+      <p class="kicker">A voxel sky, above the clouds</p>
+      <h1><span class="first">SKYFALL</span><span class="second">isles</span></h1>
+      <p class="tagline">The sky is the floor. Walk a rift and <em>fall upward</em>.</p>
+      <div class="features">
+        <span class="chip"><b>Teal rifts</b> flip gravity</span>
+        <span class="chip">Mine the <b>glowing underside</b></span>
+        <span class="chip">Light the beacon with <b>8 crystals</b></span>
+      </div>
+      <button class="cta" id="startBtn">Enter the isles</button>
+      <div class="controls">
+        <div><span class="keycap">W A S D</span> walk</div>
+        <div><span class="keycap">SHIFT</span> sprint</div>
+        <div><span class="keycap">SPACE</span> jump</div>
+        <div><span class="keycap">MOUSE</span> look</div>
+        <div><span class="keycap">L-CLICK</span> mine</div>
+        <div><span class="keycap">R-CLICK</span> build</div>
+        <div><span class="keycap">1 - 9</span> hotbar</div>
+        <div><span class="keycap">ESC</span> pause</div>
+      </div>
+      <p class="best" id="bestLine"></p>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="screen" hidden>
+    <div class="banner">
+      <p class="kicker">The isles wait</p>
+      <h2>Paused</h2>
+      <p class="stats">Click below to pick the beacon back up.</p>
+      <button class="cta" id="resumeBtn">Resume</button>
+    </div>
+  </div>
+
+  <div id="screen-win" class="screen" hidden>
+    <div class="banner">
+      <p class="kicker">Eight crystals &middot; one beacon</p>
+      <h2>The Sky Beacon burns</h2>
+      <p class="stats" id="winStats"></p>
+      <div class="button-row">
+        <button class="cta" id="winRestart">Fly a new sky</button>
+        <button class="cta ghost" id="keepBtn">Keep building</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-lose" class="screen" hidden>
+    <div class="banner teal">
+      <p class="kicker">The void below &middot; the void above</p>
+      <h2>Lost to the sky</h2>
+      <p class="stats" id="loseStats"></p>
+      <button class="cta" id="loseRestart">Take the rifts again</button>
+    </div>
+  </div>
+
+  <div id="loading" role="status" aria-live="polite">
+    <h2>The isles are forming</h2>
+    <div id="loadBar"><div></div></div>
+    <small id="loadNote">Raising the Hearth</small>
+  </div>
+
+  <noscript>
+    <p class="nojs">Skyfall Isles needs JavaScript and WebGL2 to raise its islands.</p>
+  </noscript>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
